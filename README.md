@@ -1,5 +1,4 @@
 The Sims 1 Recolour Combining Tool
-Creator profile picture
 FeralMoonwytch
 24 July
 
