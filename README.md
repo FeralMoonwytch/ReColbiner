@@ -1,6 +1,4 @@
 The Sims 1 Recolour Combining Tool
-FeralMoonwytch
-24 July
 
 ReColbiner - Version 0.0.1-Beta
 
