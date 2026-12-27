@@ -85,6 +85,7 @@ Don’t Edit Depreciation Values: The original number of graphics and dynamic sp
    ___________________________________________________________________________________
 
 Tester Notes
+
 ReColbiner will never alter or change your original CC files when combining, it only copies data from within them. It can, however, overwrite them if you give the new file the same name and save it in the same folder.
 
 Append updates the Multi file in place. Make a backup of the Multi first if you want to keep the old version.
@@ -98,6 +99,7 @@ I suggest keeping the number of recolours in one object reasonable, just to avoi
 All information here is based on items I have personally managed to test. If you find more errors in other items or item types, please comment them below.
 
 Bug Reporting & Feedback
+
 For anyone that wants to give feedback or share a bug they’ve encountered, any extra information you can provide will help. Screenshot the glitch, tell me which creators’ files you combined, and attach the IFFs if possible so I can recreate it.
 
 Please leave this info in the comments on Patreon so I can keep track of everything in one place.
