@@ -11,6 +11,7 @@ Basically, it is an external utility tool, like Transmog or FAROut, that you can
 
 
 Benefits
+
 Reduced Catalogue Size – No more scrolling through 20 pages to find that chair
 
 Reduces Amount of CC Files – If two files become one file, that’s less files
