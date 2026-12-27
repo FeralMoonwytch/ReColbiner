@@ -22,6 +22,7 @@ Folder Size Reduction – Combined files share some data so there’s a small si
 
 
 
+
 My Main Goal
 
 While the other benefits are a nice by-product, my main and only goal is to make it possible to squeeze in as much CC as humanly possible into my Downloads folder.
