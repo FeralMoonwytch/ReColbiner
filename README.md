@@ -170,7 +170,7 @@ For any updated unpublished source code the following guidelines apply:
 
 You’re welcome to download and use ReColbiner for personal and commercial purposes.
 
-Please don’t repackage or re-host the official releases elsewhere. Link back to this Patreon page instead, so everyone can access the latest version and bug fixes.
+Please don’t repackage or re-host the official releases elsewhere. Link back to the Patreon page instead, so everyone can access the latest version and bug fixes.
 
 Any objects or custom content (CC) files you create using ReColbiner are entirely yours to share, sell (if that’s your thing), or use however you like. These guidelines apply to the tool itself, not the content you create with it.
 
