@@ -1,0 +1,130 @@
+# ============================================================
+# ReColbiner - Move Combined Originals Out of Downloads
+# ============================================================
+# What this does:
+#   Looks through a folder you choose (and every subfolder inside it)
+#   for any "*_Multi.txt" file ReColbiner created, reads the list of
+#   original files inside it, and moves those original files into a
+#   new folder called "Combined Originals - Move Out of Downloads".
+#
+#   This does NOT move your new combined _Multi.iff files or their
+#   _Multi.txt files - only the originals that got folded into them.
+#   Nothing is deleted, only moved, so you can always move things
+#   back if something looks wrong.
+#
+# How to run it:
+#   1. Open the Start Menu, type PowerShell, and open it.
+#   2. Copy the whole script below.
+#   3. Right-click inside the PowerShell window to paste it (or Ctrl+V) then press Enter.
+#   4. A window will pop up asking you to choose your Sims 1 Downloads folder
+#      browse to it and click OK, then follow the next prompt for where to save the moved files.
+# ============================================================
+
+Add-Type -AssemblyName System.Windows.Forms
+
+function Select-Folder($description) {
+    $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
+    $dialog.Description = $description
+    $dialog.ShowNewFolderButton = $false
+    if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+        return $dialog.SelectedPath
+    }
+    return $null
+}
+
+# ---- Step 1: choose the folder to scan ----
+$downloadsPath = Select-Folder "Choose your Sims 1 Downloads folder (the one with your CC in it)"
+if (-not $downloadsPath) {
+    Write-Host "No folder selected - nothing to do. Closing."
+    Read-Host "Press Enter to close"
+    exit
+}
+
+# ---- Step 2: choose where the moved files should go ----
+$folderName = "Combined Originals - Move Out of Downloads"
+$choice = [System.Windows.Forms.MessageBox]::Show(
+    "Save moved files inside:`n$downloadsPath\$folderName`n`nClick YES to use this location, or NO to choose a different folder.",
+    "Where should moved files go?",
+    [System.Windows.Forms.MessageBoxButtons]::YesNo,
+    [System.Windows.Forms.MessageBoxIcon]::Question
+)
+
+if ($choice -eq [System.Windows.Forms.DialogResult]::Yes) {
+    $destFolder = Join-Path $downloadsPath $folderName
+} else {
+    $destParent = Select-Folder "Choose where the '$folderName' folder should be created"
+    if (-not $destParent) {
+        Write-Host "No folder selected - nothing to do. Closing."
+        Read-Host "Press Enter to close"
+        exit
+    }
+    $destFolder = Join-Path $destParent $folderName
+}
+
+if (!(Test-Path $destFolder)) {
+    New-Item -ItemType Directory -Path $destFolder | Out-Null
+    Write-Host "Created folder: $destFolder"
+}
+
+# --------------------------------------------------------------
+# From here on it runs the same as before - no more editing needed
+# --------------------------------------------------------------
+
+$multiTxtFiles = Get-ChildItem -Path $downloadsPath -Filter "*_Multi.txt" -Recurse -File |
+    Where-Object { $_.DirectoryName -ne $destFolder }
+
+if ($multiTxtFiles.Count -eq 0) {
+    Write-Host "No *_Multi.txt files found under: $downloadsPath"
+    Read-Host "Press Enter to close"
+    exit
+}
+
+Write-Host "Found $($multiTxtFiles.Count) combined-file list(s) to process..."
+Write-Host ""
+
+$totalMoved = 0
+$totalNotFound = 0
+
+foreach ($txtFile in $multiTxtFiles) {
+    Write-Host "Reading: $($txtFile.FullName)"
+
+    $namesToMove = Get-Content $txtFile.FullName | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+
+    foreach ($name in $namesToMove) {
+        $matches = Get-ChildItem -Path $downloadsPath -Filter $name -Recurse -File |
+            Where-Object { $_.DirectoryName -ne $destFolder }
+
+        if ($matches.Count -eq 0) {
+            Write-Host "  Not found (already moved or renamed?): $name" -ForegroundColor Yellow
+            $totalNotFound++
+            continue
+        }
+
+        foreach ($match in $matches) {
+            $destPath = Join-Path $destFolder $match.Name
+
+            # Avoid overwriting if a same-named file already sits in the destination folder
+            if (Test-Path $destPath) {
+                $baseName = [System.IO.Path]::GetFileNameWithoutExtension($match.Name)
+                $ext = [System.IO.Path]::GetExtension($match.Name)
+                $i = 1
+                while (Test-Path $destPath) {
+                    $destPath = Join-Path $destFolder "$baseName`_$i$ext"
+                    $i++
+                }
+            }
+
+            Move-Item -Path $match.FullName -Destination $destPath
+            Write-Host "  Moved: $($match.FullName)"
+            $totalMoved++
+        }
+    }
+}
+
+Write-Host ""
+Write-Host "Done. Moved $totalMoved file(s) to:" -ForegroundColor Green
+Write-Host $destFolder -ForegroundColor Green
+if ($totalNotFound -gt 0) {
+    Write-Host "$totalNotFound file(s) listed in a _Multi.txt could not be found (may already be moved)." -ForegroundColor Yellow
+}
+Read-Host "Press Enter to close"
