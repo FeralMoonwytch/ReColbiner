@@ -27,9 +27,10 @@ I’m sure some of you, like me, have hit the “Download Limit” and don’t t
 
 After much testing on my own 10,000+ CC items, it seems the limit is tied to the number of GUIDs the game can handle. As a simplified scenario, if you condense 10 single ID objects into 1, you can now fit in 9 new ones! In my own testing, about 15,000 IFF files condensed down into 9,500, and my Downloads folder sits at around 3.2GB with the game running smoothly, where previously I was capped at around 2.7GB. With this, I feel that at least my own personal goal was achieved, just squeezing in one more custom object.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
 
 Features
+
 Combine: Select several recolours and merge them into one Multi-Object file that cycles through the original graphics in game.
 
 Auto Combine: Scans a folder and combines visually similar items with a shared function for you. Similarity and Max Group Files are adjustable in the Help window.
@@ -78,7 +79,7 @@ Older Multis Can’t Be Appended To: Only Multi-Object files made with v1.0.0 or
 
 Don’t Edit Depreciation Values: The original number of graphics and dynamic sprites are now stored in the Initial Depreciation and Daily Depreciation fields of combined items. These fields aren’t used in the animation. Don’t edit these values (with a price editing tool, for example) or the cycling will break.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
 
 Tester Notes
 ReColbiner will never alter or change your original CC files when combining, it only copies data from within them. It can, however, overwrite them if you give the new file the same name and save it in the same folder.
@@ -101,7 +102,7 @@ Please leave this info in the comments on Patreon so I can keep track of everyth
 Dynamic Sprites
 In the last update I made an incorrect assumption about object animations and overlooked Dynamic Sprites. These are the little extra objects that appear during an animation, like the jars from the canning station or the butter in the butter churn. Some items were showing them at the wrong time, or not showing them at all. Fixing that took a major overhaul of how the chosen graphic is held during the animation cycle. It should now be seamless for every animated object that isn’t on the excluded items list. Excluded items have a red text warning on their thumbnail in the combiner. If you notice any funky behaviour on an item, report it to me and I’ll have a look to see if I can make it compatible.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
 
 Instructions – Manual Combine
 Backup your Downloads folder. Whole thing, make a copy somewhere else, just in case.
@@ -124,7 +125,7 @@ To cycle the graphic, re-select and place the object in Build Mode. Once the des
 
 Download even more custom content.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
 
 Instructions – Auto Combine
 Instead of picking files by hand, select your folder and save path, then hit Auto Combine.
@@ -137,7 +138,7 @@ Similarity (default 0.85): how closely the sprite shapes must match. 1 = identic
 
 Max Group Files (default 8, up to 25): the most files Auto Combine puts into one Multi.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
 
 Instructions – Append
 Select the Multi-Object file made by ReColbiner first to assign it as the Main File. The Combine button then changes to Append Files.
@@ -148,7 +149,8 @@ Hit Append Files.
 
 The Multi is updated in place. The Save Path, New File Name and Catalogue Name boxes are ignored, and no new file is created. The Multi’s txt file, if there is one, is updated with the new file names.
 
-                          ___________________________________________________________________________________
+            ___________________________________________________________________________________
+            
 License / Usage Terms
 ReColbiner is and always will be free to download and use. Please don’t pay anyone for it or resell it.
 
