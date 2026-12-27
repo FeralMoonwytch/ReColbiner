@@ -22,13 +22,14 @@ Folder Size Reduction – Combined files share some data so there’s a small si
 
 
 My Main Goal
+
 While the other benefits are a nice by-product, my main and only goal is to make it possible to squeeze in as much CC as humanly possible into my Downloads folder.
 
 I’m sure some of you, like me, have hit the “Download Limit” and don’t take too kindly to that. Whether it’s due to the folder size being 2.5GB, the GUIDs conflicting, or the number of files not being able to exceed 10,000, something stops us from having the ungodly amount of custom furniture pieces we deserve.
 
 After much testing on my own 10,000+ CC items, it seems the limit is tied to the number of GUIDs the game can handle. As a simplified scenario, if you condense 10 single ID objects into 1, you can now fit in 9 new ones! In my own testing, about 15,000 IFF files condensed down into 9,500, and my Downloads folder sits at around 3.2GB with the game running smoothly, where previously I was capped at around 2.7GB. With this, I feel that at least my own personal goal was achieved, just squeezing in one more custom object.
 
-            ___________________________________________________________________________________
+   ___________________________________________________________________________________
 
 Features
 
@@ -55,9 +56,10 @@ Proxy-Functionality: Combine Deco items under a functional Main item and the dec
 Bonus Feature – Proxy-Functionality
 I have been combining Deco items with a functional Main item to give the decorative object proxy-functionality. This should probably only be done with single tile items that never had an animation of their own. It won’t give the object any new animation frames, but the Sim’s own animation will play as normal and it will let the Sim use it as if it were the Main object’s type. Think a decorative mixing bowl becoming a food processor, teapots given coffee functionality, previously deco-only plants combined under functional pot-plants so they can be watered, or a bush combined with a toilet so it can also be “watered”.
 
-                          ___________________________________________________________________________________
+   ___________________________________________________________________________________
 
 Known Limitations
+
 While significant progress has been made, some of the limitations from first release still partially apply.
 
 Objects Resetting Graphics: Items will reset to their base colour when hitting any kind of Error. This is native engine behaviour and I couldn’t find a workaround. Errors pass out of the item file and into the game engine somewhere I can’t go. Maybe in the future, when one of the many Sims 1 Recomps is considered stable, this can be changed.
@@ -80,7 +82,7 @@ Older Multis Can’t Be Appended To: Only Multi-Object files made with v1.0.0 or
 
 Don’t Edit Depreciation Values: The original number of graphics and dynamic sprites are now stored in the Initial Depreciation and Daily Depreciation fields of combined items. These fields aren’t used in the animation. Don’t edit these values (with a price editing tool, for example) or the cycling will break.
 
-            ___________________________________________________________________________________
+   ___________________________________________________________________________________
 
 Tester Notes
 ReColbiner will never alter or change your original CC files when combining, it only copies data from within them. It can, however, overwrite them if you give the new file the same name and save it in the same folder.
@@ -101,11 +103,13 @@ For anyone that wants to give feedback or share a bug they’ve encountered, any
 Please leave this info in the comments on Patreon so I can keep track of everything in one place.
 
 Dynamic Sprites
+
 In the last update I made an incorrect assumption about object animations and overlooked Dynamic Sprites. These are the little extra objects that appear during an animation, like the jars from the canning station or the butter in the butter churn. Some items were showing them at the wrong time, or not showing them at all. Fixing that took a major overhaul of how the chosen graphic is held during the animation cycle. It should now be seamless for every animated object that isn’t on the excluded items list. Excluded items have a red text warning on their thumbnail in the combiner. If you notice any funky behaviour on an item, report it to me and I’ll have a look to see if I can make it compatible.
 
-            ___________________________________________________________________________________
-
+   ___________________________________________________________________________________
+   
 Instructions – Manual Combine
+
 Backup your Downloads folder. Whole thing, make a copy somewhere else, just in case.
 
 Select the folder where the CC to combine is located.
@@ -126,9 +130,10 @@ To cycle the graphic, re-select and place the object in Build Mode. Once the des
 
 Download even more custom content.
 
-            ___________________________________________________________________________________
+   ___________________________________________________________________________________
 
 Instructions – Auto Combine
+
 Instead of picking files by hand, select your folder and save path, then hit Auto Combine.
 
 Every file in the folder is checked from the top down. Files that have the same structure and near-identical sprite shapes as an earlier file are treated as its recolours and combined into one Multi-Object file. Items with no recolours in the folder are left alone, and files already made by ReColbiner are skipped. The same notes on Main File GUIDs apply (step 7 above). When it finishes, it reports any files it left alone because their behaviours or dynamic sprites differ.
@@ -139,9 +144,10 @@ Similarity (default 0.85): how closely the sprite shapes must match. 1 = identic
 
 Max Group Files (default 8, up to 25): the most files Auto Combine puts into one Multi.
 
-            ___________________________________________________________________________________
+   ___________________________________________________________________________________
 
 Instructions – Append
+
 Select the Multi-Object file made by ReColbiner first to assign it as the Main File. The Combine button then changes to Append Files.
 
 Select the new recolours after it that you wish to add into the Multi file. For best results they should be recolours of the same item type the Multi was made from.
@@ -150,9 +156,10 @@ Hit Append Files.
 
 The Multi is updated in place. The Save Path, New File Name and Catalogue Name boxes are ignored, and no new file is created. The Multi’s txt file, if there is one, is updated with the new file names.
 
-            ___________________________________________________________________________________
+   ___________________________________________________________________________________
             
 License / Usage Terms
+
 ReColbiner is and always will be free to download and use. Please don’t pay anyone for it or resell it.
 
 ReColbiner is currently in the process of transitioning to an open-source project on GitHub. I’m working towards making the source code publicly available under the GNU General Public License v3.0 (GPL-3.0), allowing the community to explore, learn from, modify and build upon the tool.
