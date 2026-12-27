@@ -180,8 +180,12 @@ Thanks for your interest in ReColbiner and for supporting its development!
 
 Coded with AI assistance.
 
+Patreon: https://www.patreon.com/cw/FeralMoonwytch
 
+YouTube: https://www.youtube.com/@FeralMoonwytch
 
 All custom content objects used for staging in this post are by Ferndale Sims
 
 All information here is based on items I have personally managed to test. If you find more errors in other items not mentioned or item types please comment them below.
+
+
