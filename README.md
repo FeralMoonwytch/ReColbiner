@@ -1,4 +1,4 @@
-The Sims 1 Recolour Combining Tool
+**The Sims 1 Recolour Combining Tool**
 
 v1.0.0 - Release
 
@@ -7,13 +7,11 @@ Hello Everyone!
 
 Today I re-present to you ReColbiner. It’s out of Beta and I’m calling it a full release, not because it’s perfect, but because neither of us is, or likely ever will be. I’ve ironed out the kinks I can and learned where the limits are. For now I will call it done and retreat to bug fixing and tweaking as issues are reported to me.
 
+![ReColbined items chang their swatch when being placed in Build Mode - Auto Combine in action](1.0.0-Assets/e662c983-7673-4916-9b6c-dda99063cf88.gif)
+
 Basically, it is an external utility tool, like Transmog or FAROut, that you can use to select several separate CC items’ IFF files and combine the data into one Multi-Object file that will cycle through the graphics of the combined objects in game. Giving us proxy-recolour object functionality in the Sims 1.
 
-
-![The Sims house with the build menu open](1.0.0-Assets/e662c983-7673-4916-9b6c-dda99063cf88.gif)
-
-
-Benefits
+**Benefits**
 
 Reduced Catalogue Size – No more scrolling through 20 pages to find that chair
 
@@ -23,8 +21,7 @@ Less ID Conflicts – It uses only the main file’s ID so overall there will be
 
 Folder Size Reduction – Combined files share some data so there’s a small size saving
 
-
-My Main Goal
+**My Main Goal**
 
 While the other benefits are a nice by-product, my main and only goal is to make it possible to squeeze in as much CC as humanly possible into my Downloads folder.
 
@@ -34,7 +31,7 @@ After much testing on my own 10,000+ CC items, it seems the limit is tied to the
 
    ___________________________________________________________________________________
 
-Features
+**Features**
 
 Combine: Select several recolours and merge them into one Multi-Object file that cycles through the original graphics in game.
 
@@ -56,12 +53,15 @@ Companion Text File: Every combined file gets a text file listing everything tha
 
 Proxy-Functionality: Combine Deco items under a functional Main item and the deco will behave like it. More on this below.
 
-Bonus Feature – Proxy-Functionality
+**Bonus Feature – Proxy-Functionality**
+
 I have been combining Deco items with a functional Main item to give the decorative object proxy-functionality. This should probably only be done with single tile items that never had an animation of their own. It won’t give the object any new animation frames, but the Sim’s own animation will play as normal and it will let the Sim use it as if it were the Main object’s type. Think a decorative mixing bowl becoming a food processor, teapots given coffee functionality, previously deco-only plants combined under functional pot-plants so they can be watered, or a bush combined with a toilet so it can also be “watered”.
+
+![ReColbiner - Bonus Feature added functionality to decorative items](1.0.0-Assets/a371ed4c-bdb3-485c-adb9-c0c73babb049.gif)
 
    ___________________________________________________________________________________
 
-Known Limitations
+**Known Limitations**
 
 While significant progress has been made, some of the limitations from first release still partially apply.
 
@@ -85,9 +85,11 @@ Older Multis Can’t Be Appended To: Only Multi-Object files made with v1.0.0 or
 
 Don’t Edit Depreciation Values: The original number of graphics and dynamic sprites are now stored in the Initial Depreciation and Daily Depreciation fields of combined items. These fields aren’t used in the animation. Don’t edit these values (with a price editing tool, for example) or the cycling will break.
 
+![Known Error when two sims try to clear the table at the same time in 3x Speed - Resets the table and chair](1.0.0-Assets/c7c13b9a-cb69-45b6-b4e7-f42aab97caf4.gif)
+
    ___________________________________________________________________________________
 
-Tester Notes
+**Tester Notes**
 
 ReColbiner will never alter or change your original CC files when combining, it only copies data from within them. It can, however, overwrite them if you give the new file the same name and save it in the same folder.
 
@@ -107,37 +109,37 @@ For anyone that wants to give feedback or share a bug they’ve encountered, any
 
 Please leave this info in the comments on Patreon so I can keep track of everything in one place.
 
-Dynamic Sprites
+**Dynamic Sprites**
 
 In the last update I made an incorrect assumption about object animations and overlooked Dynamic Sprites. These are the little extra objects that appear during an animation, like the jars from the canning station or the butter in the butter churn. Some items were showing them at the wrong time, or not showing them at all. Fixing that took a major overhaul of how the chosen graphic is held during the animation cycle. It should now be seamless for every animated object that isn’t on the excluded items list. Excluded items have a red text warning on their thumbnail in the combiner. If you notice any funky behaviour on an item, report it to me and I’ll have a look to see if I can make it compatible.
 
    ___________________________________________________________________________________
    
-Instructions – Manual Combine
+**Instructions – Manual Combine**
 
-Backup your Downloads folder. Whole thing, make a copy somewhere else, just in case.
+1. Backup your Downloads folder. Whole thing, make a copy somewhere else, just in case.
 
-Select the folder where the CC to combine is located.
+2. Select the folder where the CC to combine is located.
 
-Choose the save path for your new combined files. It defaults to the folder you’re in. You can create a new folder for your combined items to keep them quarantined from your original CC.
+3. Choose the save path for your new combined files. It defaults to the folder you’re in. You can create a new folder for your combined items to keep them quarantined from your original CC.
 
-Select the items you want to combine from the list. The first item you choose will be the Main File. Hold CTRL to select multiple, or drag down the list.
+4. Select the items you want to combine from the list. The first item you choose will be the Main File. Hold CTRL to select multiple, or drag down the list.
 
-Update the catalogue name and new file name if you want to.
+5. Update the catalogue name and new file name if you want to.
 
-Hit Combine – repeat steps 4–6 until all your desired files are combined.
+6. Hit Combine – repeat steps 4–6 until all your desired files are combined.
 
-From your Downloads folder, you must, at minimum, move out all the files that were Main Files. Your new Multi-Object items have inherited those files’ GUIDs and will conflict with them.
+7. From your Downloads folder, you must, at minimum, move out all the files that were Main Files. Your new Multi-Object items have inherited those files’ GUIDs and will conflict with them.
 
-Boot the game and test your new objects.
+8. Boot the game and test your new objects.
 
-To cycle the graphic, re-select and place the object in Build Mode. Once the desired colour is reached, it can be safely moved around in Buy Mode without changing again.
+9. To cycle the graphic, re-select and place the object in Build Mode. Once the desired colour is reached, it can be safely moved around in Buy Mode without changing again.
 
-Download even more custom content.
+10. Download even more custom content.
 
    ___________________________________________________________________________________
 
-Instructions – Auto Combine
+**Instructions – Auto Combine**
 
 Instead of picking files by hand, select your folder and save path, then hit Auto Combine.
 
@@ -145,13 +147,13 @@ Every file in the folder is checked from the top down. Files that have the same 
 
 Auto Combine settings can be found in the Help window and reset to their defaults each time the program is opened:
 
-Similarity (default 0.85): how closely the sprite shapes must match. 1 = identical shape, lower = more forgiving, 0 = any accepted.
+Similarity (Default 0.85): How closely the sprite shapes must match. 1 = identical shape, lower = more forgiving, 0 = any accepted.
 
-Max Group Files (default 8, up to 25): the most files Auto Combine puts into one Multi.
+Max Group Files (Default 8 - Max 25): The most files Auto Combine puts into one Multi.
 
    ___________________________________________________________________________________
 
-Instructions – Append
+**Instructions – Append**
 
 Select the Multi-Object file made by ReColbiner first to assign it as the Main File. The Combine button then changes to Append Files.
 
@@ -161,9 +163,11 @@ Hit Append Files.
 
 The Multi is updated in place. The Save Path, New File Name and Catalogue Name boxes are ignored, and no new file is created. The Multi’s txt file, if there is one, is updated with the new file names.
 
+![Append Demonstration](1.0.0-Assets/70cb9cfd-6873-404a-995c-f0d2cb96ed33.gif)
+
    ___________________________________________________________________________________
             
-License / Usage Terms
+**License / Usage Terms**
 
 ReColbiner is and always will be free to download and use. Please don’t pay anyone for it or resell it.
 
