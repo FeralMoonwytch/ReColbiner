@@ -10,6 +10,9 @@ Today I re-present to you ReColbiner. It’s out of Beta and I’m calling it a 
 Basically, it is an external utility tool, like Transmog or FAROut, that you can use to select several separate CC items’ IFF files and combine the data into one Multi-Object file that will cycle through the graphics of the combined objects in game. Giving us proxy-recolour object functionality in the Sims 1.
 
 
+![The Sims house with the build menu open](1.0.0-Assets/e662c983-7673-4916-9b6c-dda99063cf88.gif)
+
+
 Benefits
 
 Reduced Catalogue Size – No more scrolling through 20 pages to find that chair
